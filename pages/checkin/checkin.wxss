@@ -1,0 +1,44 @@
+/* pages/checkin/checkin.wxss */
+.container {
+  padding: 20px;
+}
+
+.title {
+  font-size: 24px;
+  text-align: center;
+  margin-bottom: 20px;
+}
+
+.question-block {
+  margin-bottom: 30px;
+}
+
+.q-title {
+  font-weight: bold;
+  margin-bottom: 10px;
+}
+
+.radio-group-vertical {
+  display: flex;
+  flex-direction: column;
+}
+
+.radio-item {
+  margin-bottom: 10px;
+  padding: 10px;
+  background: #f9f9f9;
+  border-radius: 5px;
+}
+
+.input-block {
+  margin-bottom: 20px;
+  padding-left: 10px;
+}
+
+.num-input {
+  border: 1px solid #ddd;
+  padding: 5px;
+  border-radius: 5px;
+  margin-top: 5px;
+  width: 100px;
+}

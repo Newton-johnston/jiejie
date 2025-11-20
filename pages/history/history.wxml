@@ -1,0 +1,34 @@
+<!--pages/history/history.wxml-->
+<view class="container">
+
+  <view class="section-title">打卡记录</view>
+  <view class="list">
+    <block wx:if="{{checkins.length > 0}}">
+      <view class="list-item" wx:for="{{checkins}}" wx:key="timestamp">
+        <view class="date">{{item.date}}</view>
+        <view class="detail">
+          <text wx:if="{{item.smokeStatus === 'no'}}" class="status-good">未吸烟</text>
+          <text wx:elif="{{item.smokeStatus === 'reduced'}}" class="status-warn">减量 ({{item.smokedCount}}根)</text>
+          <text wx:else class="status-bad">吸烟 ({{item.smokedCount}}根)</text>
+          <text class="mood">心情: {{item.moodText}}</text>
+        </view>
+      </view>
+    </block>
+    <view wx:else class="empty-tip">暂无打卡记录</view>
+  </view>
+
+  <view class="section-title">干预记录</view>
+  <view class="list">
+    <block wx:if="{{interventions.length > 0}}">
+      <view class="list-item" wx:for="{{interventions}}" wx:key="index">
+        <view class="date">{{item.fmtDate}}</view>
+        <view class="detail">
+          <text>诱因: {{item.trigger}}</text>
+          <text style="margin-left: 10px;">结果: {{item.resultText}}</text>
+        </view>
+      </view>
+    </block>
+    <view wx:else class="empty-tip">暂无干预记录</view>
+  </view>
+
+</view>

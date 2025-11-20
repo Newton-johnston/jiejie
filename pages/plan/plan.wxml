@@ -1,0 +1,39 @@
+<!--pages/plan/plan.wxml-->
+<view class="container">
+  <view class="card">
+    <view class="title">戒烟计划</view>
+
+    <view class="form-item">
+      <text>开始时间</text>
+      <picker mode="date" value="{{startDate}}" bindchange="bindDateChange">
+        <view class="picker">
+          {{startDate}}
+        </view>
+      </picker>
+    </view>
+
+    <view class="form-item">
+      <text>模式选择</text>
+      <radio-group class="radio-group" bindchange="radioChange">
+        <label class="radio">
+          <radio value="A" checked="{{mode === 'A'}}"/>完全戒断 (Cold Turkey)
+        </label>
+        <label class="radio">
+          <radio value="B" checked="{{mode === 'B'}}"/>逐步减量 (Reduction)
+        </label>
+      </radio-group>
+    </view>
+
+    <view class="form-item" wx:if="{{mode === 'B'}}">
+      <text>每日目标 (根)</text>
+      <input type="number" placeholder="输入每日目标数量" bindinput="bindTargetInput" value="{{dailyTarget}}"/>
+    </view>
+
+    <view class="form-item">
+      <text>单包价格 (元)</text>
+      <input type="number" placeholder="输入一包烟的价格" bindinput="bindPriceInput" value="{{pricePerPack}}"/>
+    </view>
+
+    <button class="btn" bindtap="savePlan">开始我的旅程</button>
+  </view>
+</view>

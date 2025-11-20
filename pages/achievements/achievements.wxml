@@ -1,0 +1,13 @@
+<!--pages/achievements/achievements.wxml-->
+<view class="container">
+  <view class="grid">
+    <view class="badge-item" wx:for="{{badges}}" wx:key="id">
+      <view class="badge-icon {{item.unlocked ? 'unlocked' : 'locked'}}">
+        <text wx:if="{{item.unlocked}}">🏆</text>
+        <text wx:else>🔒</text>
+      </view>
+      <view class="badge-name">{{item.name}}</view>
+      <view class="badge-desc">{{item.desc}}</view>
+    </view>
+  </view>
+</view>

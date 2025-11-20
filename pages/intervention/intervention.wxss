@@ -1,0 +1,91 @@
+/* pages/intervention/intervention.wxss */
+.container {
+  padding: 20px;
+}
+
+.step-container {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.question {
+  font-size: 22px;
+  font-weight: bold;
+  margin-bottom: 30px;
+}
+
+.options {
+  width: 100%;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+}
+
+.option-btn {
+  margin: 10px;
+  padding: 10px 20px;
+  background: white;
+  border: 1px solid #ddd;
+  border-radius: 20px;
+  min-width: 100px;
+}
+
+.option-btn.success {
+  background-color: #1AAD19;
+  color: white;
+  border: none;
+}
+
+.option-btn.fail {
+  background-color: #888;
+  color: white;
+  border: none;
+}
+
+.timer-view {
+  text-align: center;
+}
+
+.timer-circle {
+  width: 150px;
+  height: 150px;
+  border-radius: 50%;
+  border: 5px solid #1AAD19;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin: 30px auto;
+}
+
+.timer-text {
+  font-size: 40px;
+  font-weight: bold;
+  color: #1AAD19;
+}
+
+.advice-card {
+  background: #e8f5e9;
+  padding: 20px;
+  border-radius: 10px;
+  margin-bottom: 20px;
+  width: 100%;
+}
+
+.advice-title {
+  font-weight: bold;
+  margin-bottom: 10px;
+  color: #2e7d32;
+}
+
+.feedback-view {
+  text-align: center;
+  padding-top: 50px;
+}
+
+.feedback-text {
+  margin: 20px 0;
+  font-size: 18px;
+  padding: 0 20px;
+}

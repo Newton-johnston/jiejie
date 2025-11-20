@@ -1,0 +1,40 @@
+<!--pages/index/index.wxml-->
+<view class="container">
+
+  <!-- State: No Plan -->
+  <view wx:if="{{!hasPlan}}" class="no-plan">
+    <text class="info-text">欢迎来到戒烟陪伴，请先制定您的戒烟计划。</text>
+    <button class="btn" bindtap="goToPlan">开始戒烟计划</button>
+  </view>
+
+  <!-- State: Has Plan -->
+  <view wx:else>
+    <view class="card header">
+      <view class="label">已坚持</view>
+      <view class="days-count">{{daysQuit}} <text style="font-size:16px;">天</text></view>
+      <view class="label" wx:if="{{mode === 'B'}}">减量模式</view>
+      <view class="label" wx:else>戒断模式</view>
+    </view>
+
+    <view class="card stats-row">
+      <view class="stat-item">
+        <view class="stat-value">¥{{moneySaved}}</view>
+        <view class="label">节省金额</view>
+      </view>
+      <view class="stat-item">
+        <view class="stat-value">{{cigarettesNotSmoked}}</view>
+        <view class="label">少抽数量</view>
+      </view>
+    </view>
+
+    <view class="action-area">
+      <button class="btn btn-emergency" bindtap="startIntervention">我现在很想抽烟</button>
+      <button class="btn btn-checkin" bindtap="goToCheckin" disabled="{{hasCheckedIn}}">{{hasCheckedIn ? "今日已打卡" : "每日打卡"}}</button>
+    </view>
+
+    <view style="text-align: center; margin-top: 20px;">
+        <text style="color: #999; font-size: 12px; text-decoration: underline;" bindtap="goToPlan">修改计划</text>
+    </view>
+  </view>
+
+</view>

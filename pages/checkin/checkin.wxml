@@ -1,0 +1,31 @@
+<!--pages/checkin/checkin.wxml-->
+<view class="container">
+  <view class="card">
+    <view class="title">每日打卡</view>
+
+    <view class="question-block">
+      <view class="q-title">1. 今日是否吸烟？</view>
+      <radio-group bindchange="smokeChange" class="radio-group-vertical">
+        <label class="radio-item"><radio value="no"/>没抽</label>
+        <label class="radio-item"><radio value="yes"/>抽了</label>
+        <label class="radio-item"><radio value="reduced"/>比平时少</label>
+      </radio-group>
+    </view>
+
+    <view class="input-block" wx:if="{{smokeStatus === 'yes' || smokeStatus === 'reduced'}}">
+      <text>抽了多少根？</text>
+      <input type="number" bindinput="countInput" placeholder="0" class="num-input"/>
+    </view>
+
+    <view class="question-block">
+      <view class="q-title">2. 今日情绪如何？</view>
+      <radio-group bindchange="moodChange" class="radio-group-vertical">
+        <label class="radio-item"><radio value="good"/>好</label>
+        <label class="radio-item"><radio value="normal"/>一般</label>
+        <label class="radio-item"><radio value="bad"/>差</label>
+      </radio-group>
+    </view>
+
+    <button class="btn" bindtap="submitCheckin">提交日志</button>
+  </view>
+</view>

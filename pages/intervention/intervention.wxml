@@ -1,0 +1,52 @@
+<!--pages/intervention/intervention.wxml-->
+<view class="container">
+
+  <!-- Step 1: Select Trigger -->
+  <view wx:if="{{step === 1}}" class="step-container">
+    <view class="question">为什么想要吸烟？</view>
+    <view class="options">
+      <button wx:for="{{triggers}}" wx:key="*this" class="option-btn" bindtap="selectTrigger" data-value="{{item}}">
+        {{item}}
+      </button>
+    </view>
+  </view>
+
+  <!-- Step 2: Intensity -->
+  <view wx:if="{{step === 2}}" class="step-container">
+    <view class="question">渴望程度 (1-10)</view>
+    <slider min="1" max="10" show-value value="{{intensity}}" bindchange="intensityChange"/>
+    <button class="btn" bindtap="nextStep">下一步</button>
+  </view>
+
+  <!-- Step 3: Advice & Timer -->
+  <view wx:if="{{step === 3}}" class="step-container timer-view">
+    <view class="advice-card">
+      <view class="advice-title">试试这样做</view>
+      <view class="advice-text">{{advice}}</view>
+    </view>
+
+    <view class="timer-circle">
+      <text class="timer-text">{{timeLeft}}s</text>
+    </view>
+    <view class="encouragement">再坚持一下，你已经在赢了。</view>
+
+    <button class="btn" wx:if="{{timerEnded}}" bindtap="finishTimer">完成倒计时</button>
+  </view>
+
+  <!-- Step 4: Result -->
+  <view wx:if="{{step === 4}}" class="step-container">
+    <view class="question">你最终抽了吗？</view>
+    <view class="options">
+      <button class="option-btn success" bindtap="recordResult" data-smoked="false">没抽！我赢了！</button>
+      <button class="option-btn fail" bindtap="recordResult" data-smoked="true">还是抽了...</button>
+    </view>
+  </view>
+
+  <!-- Step 5: Feedback -->
+  <view wx:if="{{step === 5}}" class="step-container feedback-view">
+    <icon type="{{didSmoke ? 'info' : 'success'}}" size="64"/>
+    <view class="feedback-text">{{feedbackMessage}}</view>
+    <button class="btn" bindtap="goHome">返回首页</button>
+  </view>
+
+</view>

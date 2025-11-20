@@ -1,0 +1,65 @@
+/* pages/history/history.wxss */
+.container {
+  padding: 10px;
+}
+
+.section-title {
+  font-size: 18px;
+  font-weight: bold;
+  margin: 20px 0 10px;
+  padding-left: 10px;
+  border-left: 4px solid #1AAD19;
+}
+
+.list {
+  background: white;
+  border-radius: 8px;
+  overflow: hidden;
+}
+
+.list-item {
+  padding: 15px;
+  border-bottom: 1px solid #f0f0f0;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.list-item:last-child {
+  border-bottom: none;
+}
+
+.date {
+  font-size: 14px;
+  color: #666;
+  min-width: 100px;
+}
+
+.detail {
+  text-align: right;
+  font-size: 14px;
+}
+
+.status-good {
+  color: #1AAD19;
+  font-weight: bold;
+}
+
+.status-warn {
+  color: #f9a825;
+}
+
+.status-bad {
+  color: #e64340;
+}
+
+.mood {
+  margin-left: 10px;
+  color: #999;
+}
+
+.empty-tip {
+  padding: 20px;
+  text-align: center;
+  color: #999;
+}
